@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>袁府鸿运</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 保持你满意的朱砂红配色 */
+            --bg-inner: #c43a3a; 
+            --bg-outer: #8a1c1c; 
+            --gold: #ffeeb0;     
+            --bright-gold: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-outer) 100%);
+            font-family: 'Ma Shan Zheng', cursive;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 祥云纹理 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* 顶部 */
+        .header {
+            margin-top: 40px;
+            text-align: center;
+            z-index: 10;
+            animation: breathe 4s infinite ease-in-out;
+        }
+        .title {
+            font-size: 32px;
+            color: var(--gold);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+        }
+        .sub-title {
+            font-size: 14px;
+            color: rgba(255, 238, 176, 0.7);
+            letter-spacing: 2px;
+        }
+        @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+        /* 游戏区 */
+        .game-container {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tree-wrapper {
+            position: relative;
+            width: 320px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            filter: brightness(0.8) drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+            transition: filter 0.5s;
+        }
+
+        .tree-body {
+            font-size: 140px;
+            transform-origin: bottom center;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* 挂件 */
+        .item {
+            position: absolute;
+            font-size: 32px;
+            z-index: 6;
+            animation: sway 3s infinite ease-in-out alternate;
+        }
+        .i1 { top: 100px; left: 80px; animation-delay: 0s; }  
+        .i2 { top: 80px; right: 60px; animation-delay: 0.5s; } 
+        .i3 { top: 140px; left: 110px; animation-delay: 1s; } 
+        .i4 { top: 40px; left: 140px; animation-delay: 1.5s; } 
+        .i5 { top: 120px; right: 90px; animation-delay: 2s; } 
+
+        @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+
+        .horse-guard {
+            position: absolute;
+            bottom: 20px;
+            font-size: 90px;
+            z-index: 20;
+            filter: drop-shadow(0 0 10px rgba(255,215,0,0.3));
+        }
+
+        /* 提示 */
+        .hand-hint {
+            position: absolute;
+            bottom: 100px;
+            font-size: 40px;
+            color: white;
+            opacity: 0.8;
+            animation: rub-motion 1.5s infinite;
+            pointer-events: none;
+            text-shadow: 0 0 10px black;
+        }
+        @keyframes rub-motion {
+            0% { transform: translateX(-40px) rotate(-10deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(40px) rotate(10deg); opacity: 0; }
+        }
+
+        .msg-hint {
+            position: absolute;
+            bottom: 50px;
+            color: var(--gold);
+            background: rgba(0,0,0,0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 238, 176, 0.3);
+            font-size: 18px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        /* 底部 */
+        .footer {
+            width: 100%;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            z-index: 20;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 动画 */
+        .shake-tree { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-2deg); }
+            20%, 80% { transform: translate3d(4px, 0, 0) rotate(4deg); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0) rotate(-8deg); }
+            40%, 60% { transform: translate3d(8px, 0, 0) rotate(8deg); }
+        }
+
+        .falling-obj {
+            position: absolute;
+            font-size: 30px;
+            z-index: 50;
+            animation: fall 1.2s linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+
+        /* 飘字 */
+        .pop-word {
+            position: absolute;
+            color: #8a1c1c;
+            background: linear-gradient(90deg, #fff, #ffeeb0);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 18px; /* 稍微调小一点防止太长换行 */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid #d4af37;
+            animation: popUp 2.5s forwards;
+            white-space: nowrap;
+            z-index: 60;
+            font-family: "Noto Serif SC", serif;
+        }
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.5) translateY(0); }
+            10% { opacity: 1; transform: scale(1.1) translateY(-20px); }
+            100% { opacity: 0; transform: scale(1) translateY(-100px); }
+        }
+
+        /* 弹窗 */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .scroll-box {
+            width: 90%;
+            max-width: 400px;
+            background: #fffdf5;
+            border-top: 15px solid #b8860b;
+            border-bottom: 15px solid #b8860b;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            opacity: 0;
+            transform: scaleY(0.1);
+            animation: openScroll 1s forwards ease-out;
+        }
+        @keyframes openScroll { to { opacity: 1; transform: scaleY(1); } }
+
+        .scroll-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            text-align: left;
+        }
+        .highlight {
+            color: #c43a3a;
+            font-weight: bold;
+        }
+        .seal {
+            position: absolute;
+            bottom: 20px; right: 20px;
+            width: 90px; height: 90px;
+            border: 3px solid #c43a3a;
+            color: #c43a3a;
+            border-radius: 10px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 22px; font-weight: bold;
+            transform: rotate(-15deg);
+            opacity: 0; 
+            border-style: double;
+            animation: stamp 0.5s 1s forwards;
+        }
+        @keyframes stamp { to { opacity: 0.9; transform: scale(1) rotate(-15deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="title">袁府 · 鸿运当头</div>
+        <div class="sub-title">金马纳福 · 万事胜意</div>
+    </div>
+
+    <div class="game-container" id="touch-zone">
+        <div class="tree-wrapper" id="tree-wrapper">
+            <div class="tree-body" id="tree">🌳</div>
+            <div class="horse-guard">🐎</div>
+            
+            <!-- 手机换成了 iPhone -->
+            <div class="item i1">📱</div> 
+            <div class="item i2">🀄️</div>
+            <div class="item i3">💰</div>
+            <div class="item i4">🏠</div>
+            <div class="item i5">🧧</div>
+        </div>
+
+        <div class="hand-hint" id="hand">👆</div>
+        <div class="msg-hint" id="msg">手指来回擦拭金马，积攒灵气</div>
+    </div>
+
+    <div class="footer">
+        袁园女士今日运势：<span style="color:#ffeeb0">上上签</span>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="scroll-box">
+            <h2 style="text-align:center; color:#c43a3a; margin-top:0; margin-bottom:15px;">✨ 吉星高照 ✨</h2>
+            <div class="scroll-content">
+                <p>恭喜 <strong>袁园</strong> 女士：</p>
+                <p>1. 麻将<strong>暗杠自摸中码</strong>，连赢好几把！</p>
+                <p>2. 换上 <strong>iPhone 17 Pro Max</strong>，新机在手！</p>
+                <p>3. 顺利<strong>安居置业</strong>，金玉满堂！</p>
+                <p>4. 父母安康，<strong>来港过冬</strong>享清福！</p>
+                <p>5. 六合彩<strong>头奖</strong>，财运亨通！</p>
+            </div>
+            <div class="seal">心想<br>事成</div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================
+        // ⚙️ 交互逻辑
+        // =========================================
+        const touchZone = document.getElementById('touch-zone');
+        const treeWrapper = document.getElementById('tree-wrapper');
+        const msg = document.getElementById('msg');
+        const hand = document.getElementById('hand');
+        const overlay = document.getElementById('overlay');
+
+        // 文案库 (已加入 iPhone 17 Pro Max 和 详细麻将术语)
+        const WORDS = [
+            "暗杠自摸中码！", 
+            "连庄好几把！",
+            "iPhone17 Pro Max", // 换新手机
+            "六合彩头奖！", 
+            "接爸妈享福", 
+            "顺利置业", 
+            "买房大吉",
+            "大吉大利"
+        ];
+        
+        // 掉落物图标增加手机
+        const DROPS = ["💵", "🀄️", "🏠", "📱", "💰"];
+
+        let rubCount = 0;
+        let isCharged = false;
+        let clickCount = 0;
+
+        // 音频系统
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        // 🎵 新音效：清脆的玉珠声 (不再诡异)
+        function playSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            // 使用高频正弦波，非常短促，模拟水晶/玻璃敲击声
+            osc.type = 'sine'; 
+            // 随机在 C6, D6, E6 这种悦耳的高音区浮动
+            const freq = 2000 + Math.random() * 200; 
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            // 音量快速衰减
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime); // 音量调小一点不刺耳
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        }
+
+        // --- 1. 擦一擦 ---
+        touchZone.addEventListener('touchmove', onRub);
+        touchZone.addEventListener('mousemove', onRub);
+
+        function onRub(e) {
+            e.preventDefault();
+            rubCount++;
+
+            if (rubCount < 60) {
+                let brightness = 0.8 + (rubCount / 60) * 0.4;
+                let shadow = rubCount / 2;
+                treeWrapper.style.filter = `brightness(${brightness}) drop-shadow(0 0 ${shadow}px gold)`;
+                
+                if(rubCount % 15 === 0) playSound(); // 擦的时候偶尔响一声
+            }
+
+            if (rubCount > 50 && !isCharged) {
+                isCharged = true;
+                msg.innerText = "✨ 灵气已满！快点击金马接财！ ✨";
+                msg.style.background = "#c43a3a";
+                msg.style.color = "#fff";
+                msg.style.border = "none";
+                msg.style.transform = "scale(1.1)";
+                hand.style.display = "none"; 
+            }
+        }
+
+        // --- 2. 点击/摇一摇 ---
+        touchZone.addEventListener('click', onClick);
+
+        function onClick(e) {
+            if (!isCharged) {
+                msg.style.transform = "scale(1.2)";
+                setTimeout(() => msg.style.transform = "scale(1)", 200);
+                return;
+            }
+
+            clickCount++;
+            playSound();
+            if(navigator.vibrate) navigator.vibrate(50);
+
+            treeWrapper.classList.remove('shake-tree');
+            void treeWrapper.offsetWidth; 
+            treeWrapper.classList.add('shake-tree');
+
+            let x = e.clientX || window.innerWidth / 2;
+            let y = e.clientY || window.innerHeight / 2;
+            createDrop(x, y);
+            createWord(x, y);
+
+            if (clickCount > 8) {
+                setTimeout(() => {
+                    overlay.style.display = "flex";
+                    playSound();
+                    playSound(); // 出来的时候响两声庆祝
+                }, 800);
+            }
+        }
+
+        function createDrop(x, y) {
+            const el = document.createElement('div');
+            el.className = 'falling-obj';
+            el.innerText = DROPS[Math.floor(Math.random() * DROPS.length)];
+            el.style.left = (x - 30 + Math.random() * 60) + 'px';
+            el.style.top = (y - 100) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+        }
+
+        function createWord(x, y) {
+            const el = document.createElement('div');
+            el.className = 'pop-word';
+            el.innerText = WORDS[Math.floor(Math.random() * WORDS.length)];
+            // 防止文字太长跑出屏幕，限制一下x范围
+            let safeX = Math.max(20, Math.min(window.innerWidth - 150, x - 50));
+            el.style.left = safeX + 'px';
+            el.style.top = (y - 150) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 2500);
+        }
+    </script>
+</body>
+</html>
